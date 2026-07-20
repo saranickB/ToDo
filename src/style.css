@@ -1,0 +1,39 @@
+h1{
+    text-align: center;
+}
+
+.default {
+    border-style: dotted;
+    height: 200px;
+    width: 300px;
+}
+
+#Todoform {
+    display: grid;
+}
+
+#Todoform > input {
+    width: 100px;
+}
+
+#list, #TodoItem {
+    display: flex;
+}
+
+#TodoItem {
+    align-items: center;
+    gap: 10px;
+}
+
+#more {
+    width: 50px;
+    height: 20px;
+}
+
+#details {
+    border-style: dashed;
+    width: 500px;
+    margin-top: 20px;
+    padding-left: 20px;
+    padding-bottom: 20px;
+}
