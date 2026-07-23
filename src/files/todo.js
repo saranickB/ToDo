@@ -43,6 +43,14 @@ export class ToDo {
         moreInfo.textContent = 'More'
         newList.appendChild(moreInfo);
 
+        newCheck.addEventListener('change', (e) => {
+            if(e.target.checked){
+                newList.removeChild(newCheck);
+                newList.removeChild(newItem);
+                newList.removeChild(moreInfo);
+            }
+        })
+
         moreInfo.addEventListener('click', (e) => {
             e.preventDefault();
 
