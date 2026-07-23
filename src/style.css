@@ -2,14 +2,29 @@ h1{
     text-align: center;
 }
 
-.default {
+.list {
+    display: flex;
+    gap: 30px;
+}
+
+.default, #newProject{
     border-style: dotted;
-    height: 200px;
+    height: 400px;
     width: 300px;
+    position: relative;
+}
+
+#listForm {
+    display: flex;
+    position: absolute;
+    z-index: 10;
+    background-color: rgb(206, 205, 205);
+    padding: 10px;
 }
 
 #Todoform {
     display: grid;
+    gap: 10px;
 }
 
 #Todoform > input {
@@ -36,4 +51,8 @@ h1{
     margin-top: 20px;
     padding-left: 20px;
     padding-bottom: 20px;
+}
+
+#projectTitle{
+    text-align: center;
 }

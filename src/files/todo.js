@@ -21,7 +21,7 @@ export class ToDo {
         return `${this.title} ${this.description} ${this.duedate} ${this.priority} ${this.notes} ${this.projectName}, ${this.checklist}`
     }
 
-    onAdd() {
+    onAddClick() {
         console.log(this)
 
         let newList = document.createElement('div');
@@ -84,15 +84,15 @@ export class ToDo {
             })
 
         })
-
-
         return newList;
-
     }
 
-    addToList(project) {
+    addToList(project, body) {
+        const mainAdd = document.querySelector('#addButton');
+        mainAdd.disabled = true;
+        
         let list = document.createElement("div");
-        list.id = 'list';
+        list.id = 'listForm';
 
         let check = document.createElement("input");
         check.type = "checkbox";
@@ -182,7 +182,7 @@ export class ToDo {
 
         let projectNameLabel = document.createElement("label");
         projectNameLabel.id = "projectName";
-        projectNameLabel.textContent = "project name: ";
+        projectNameLabel.textContent = "project: ";
         projectNameLabel.htmlFor = "projectName";
         projectPart.appendChild(projectNameLabel);
 
@@ -208,6 +208,7 @@ export class ToDo {
             }
             else {
                 project.removeChild(list);
+                mainAdd.disabled = false;
                 const todo = new ToDo({
                     title: title.value,
                     description: description.value,
@@ -217,10 +218,23 @@ export class ToDo {
                     priority: priority.value,
                     projectName: projectName.value,
                 })
-                const newList = todo.onAdd()
-                project.appendChild(newList)
-            }
+                if (projectName.value != "") {
+                    let newProject = document.createElement("div");
+                    newProject.id = "newProject";
 
+                    const projectTitle = document.createElement("h4");
+                    projectTitle.id = "projectTitle";
+                    projectTitle.textContent = projectName.value;
+                    newProject.appendChild(projectTitle);
+
+                    const newProjectContent = todo.onAddClick();
+                    newProject.appendChild(newProjectContent);
+                    body.appendChild(newProject);
+                } else {
+                    const newList = todo.onAddClick();
+                    project.appendChild(newList);
+                }
+            }
         })
     }
 }
